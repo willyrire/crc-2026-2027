@@ -20,7 +20,29 @@ def solve(cookies: list[tuple[float, float, float]]) -> bool:
     answer = True   # starter value / valeur de départ
     ### YOUR CODE GOES HERE ###
     ### VOTRE CODE VA ICI ###
-
+    cookies_amount = len(cookies)
+    
+    # On implémente un fail-fast. S'il n'y a qu'un biscuit, ça ne peut qu'être un arrangement correcte
+    # Ça simplifie aussi les choses
+    if cookies_amount == 1:
+        return answer
+    
+    # Nombre d'intéractions
+    interaction_count = int(cookies_amount*(cookies_amount-1)/2)
+    
+    # Pour chaque cookie, on effectue la comparaison avec le prochain cookie.
+    for index, cookie in enumerate(cookies):
+        for cookie_2 in range(interaction_count-(index+1)):
+            target = cookies[cookie_2+index]
+            distance = ((cookie[0] - target[0])**2 + (cookie[1] - target[1])**2)**0.5
+            
+            rayon = cookie[2] + target[2]
+            
+            # Si le rayon est plus grand que la distance, il ya un chevauchefement
+            if rayon >= distance:
+                answer = False
+            break
+        break
 
     return answer
 
@@ -305,7 +327,7 @@ def run_tests(function, tests, title="Tests"):
                 "diffs": diffs,
             }
         )
-        print(f"  Test #{number:<2} {status:<7} {label}   ({elapsed:.1f} ms)")
+        print(f"  Test #{number:<2} {status:<7} {label}   ({elapsed:.6f} ms)")
         if STOP_ON_FIRST_FAILURE and status != "PASSED":
             break
 
