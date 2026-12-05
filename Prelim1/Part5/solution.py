@@ -30,8 +30,8 @@ matrice_size = x_lenght // size
 # Ça devient donc un problème binaire :
 # 0 = Pas de biscuit
 # 1 = A un biscuit
-# On pourrait donc faire intervenir un bitmask plutôt qu'une array!
-# Pour chaque bande
+# Il est donc plus favorable d'utiliser un bitmask et de simplement compter
+# combien de biscuits n'ont pas de chocolats
 
 for y, bande in enumerate(dough):
     for x, ingredient in enumerate(bande):
