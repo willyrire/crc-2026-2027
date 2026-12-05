@@ -16,7 +16,7 @@ cookies = 0
 
 # Puisque qu'il s'Agit d'une matrice
 # Il est possible de trouver la position du biscuit
-# Source d'inspiration pour trouver la solution' : https://en.wikipedia.org/wiki/Row-_and_column-major_order
+# L'idée était donc de réarranger de façon linéaire par rangé
 # Si Nous assumons que chaque partie du tableau est un Bloc avec une position x et y
 # Nous devons trouver une formule qui nous donne la position de ce bloc en fonction des coordonnées
 # Donc une formule B(x,y) = Quelque chose.
