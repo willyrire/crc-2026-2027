@@ -19,8 +19,18 @@ def solve(positions: list[tuple[int, int]]) -> tuple[int, int]:
     answer = (0,0)   # starter value / valeur de départ
     ### YOUR CODE GOES HERE ###
     ### VOTRE CODE VA ICI ###
-
-
+    # Assumant qu'il n'y a que deux positons données
+    # Assuming theres only two positions given.
+    initial = positions[0]
+    last_seen = positions[1]
+    
+    # Trouver le x / find x
+    x = last_seen[0] + (last_seen[0] - initial[0])
+    y = last_seen[1] + (last_seen[1] - initial[1])
+    
+    # On crée le tuple
+    answer = (x, y)
+    
     return answer
 
 
