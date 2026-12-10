@@ -24,9 +24,12 @@ def solve(c: int, p: float, q: int) -> list[int]:
     answer = []   # starter value / valeur de départ
     ### YOUR CODE GOES HERE ###
     ### VOTRE CODE VA ICI ###
-    # Montant pour faire du profit
-    answer.append(c / p)  # Nombre de biscuits à vendre pour faire du profit
-    answer.append(p * q - c)  # Profit pour la journée
+    # Nombre de biscuits à vendre pour faire du profit
+    # We add the number needed to make profit
+    answer.append(c / p) 
+    # Profit pour la journée
+    # We add the profit made in the day
+    answer.append(p * q - c)  
 
     return answer 
 

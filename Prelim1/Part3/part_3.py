@@ -25,38 +25,41 @@ def solve(num_of_cookies: int, recipe: list[str]) -> list[str]:
     ### VOTRE CODE VA ICI ###
     
     # Les 5 premiers biscuits ne rajoute pas de temps.
+    # First 5 minutes dont add cooking time
     temps_cuisson_additionel = num_of_cookies - 5 
     
     # Mots à spotter rapidement.
+    # Key words to spot
     important_words = ["grams", "eggs", "minutes"]
     
     # Pour chaque étapes de la recette
     # Assume que le mot important est précédé d'une quantié.
-    # Probablement moyen de faire autrement en cherchant lesquels sont des chiffres
-    # Ça pourrait être plus "propre" et éviter ce gros barbeau
+    # We assume that for every step, the quantity is followed by the key word
     for step in recipe:
         words = step.split(" ")
         spoted_word = None
-        word_pos = None # Position du mot important
+        word_pos = None # Position du mot important / Position of the important word
         
         # Localiser la position des mots importants
+        # Locate the position of important words
         for i in important_words:
             try:
                 # On essaye de récupérer la position du mot
+                # we try to get its position
                 word_pos = words.index(i)
                 spoted_word = i
             except Exception:
-                # on ignore si pas là.
+                # on ignore si pas là. / if there isnt one, we ignore
                 continue
             
-        # Selon le type de l'étape
+        # Selon le type de l'étape / Actions based
         match spoted_word:
             case "grams":
-                words[word_pos-1] = (str)((int)(words[word_pos-1]) * num_of_cookies)
+                words[word_pos-1] = str(int(words[word_pos-1]) * num_of_cookies)
             case "eggs":
-                words[word_pos-1] = (str)(num_of_cookies * int(words[word_pos-1]))
+                words[word_pos-1] = str(num_of_cookies * int(words[word_pos-1]))
             case "minutes":
-                words[word_pos-1] = (str)((int)(words[word_pos-1]) + temps_cuisson_additionel)
+                words[word_pos-1] = str(int(words[word_pos-1]) + temps_cuisson_additionel)
         step = " ".join(words)
         answer.append(step)
     

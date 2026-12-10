@@ -22,15 +22,16 @@ def solve(cookies: list[tuple[float, float, float]]) -> bool:
     ### VOTRE CODE VA ICI ###
     cookies_amount = len(cookies)
     
-    # On implémente un fail-fast. S'il n'y a qu'un biscuit, ça ne peut qu'être un arrangement correcte
-    # Ça simplifie aussi les choses
+    # Fail-fast / Échec rapide
+    # si 1, aucune collision c'est garantie / if its 1 cookie, there cant be any collisions
     if cookies_amount == 1:
         return answer
     
-    # Nombre d'intéractions
+    # Nombre d'intéractions / amount of interactions
     interaction_count = int(cookies_amount*(cookies_amount-1)/2)
     
     # Pour chaque cookie, on effectue la comparaison avec le prochain cookie.
+    # for each cookie, we count how many interaction there is
     for index, cookie in enumerate(cookies):
         for cookie_2 in range(interaction_count-(index+1)):
             target = cookies[cookie_2+index]
@@ -39,6 +40,7 @@ def solve(cookies: list[tuple[float, float, float]]) -> bool:
             rayon = cookie[2] + target[2]
             
             # Si le rayon est plus grand que la distance, il ya un chevauchefement
+            # if the radius is greater than the distance, they overlap
             if rayon >= distance:
                 answer = False
             break

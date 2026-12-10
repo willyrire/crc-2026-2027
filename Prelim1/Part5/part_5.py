@@ -26,42 +26,44 @@ def solve(dough: list[list[str]], size: int) -> int:
     ### VOTRE CODE VA ICI ###
 
     # Nombre de cookies en x
+    # Amount of cookies in x
     x_lenght = int(len(dough[0]))
     y_lenght = int(len(dough))
-    number_of_cookies = (x_lenght//2) * (y_lenght//2)
+    
     # Bitmask null
     cookies = 0
 
-    # Puisque qu'il s'Agit d'une matrice
-    # Il est possible de trouver la position du biscuit
-    # L'idée était donc de réarranger de façon linéaire par rangé
-    # Si Nous assumons que chaque partie du tableau est un Bloc avec une position x et y
-    # Nous devons trouver une formule qui nous donne la position de ce bloc en fonction des coordonnées
-    # Donc une formule B(x,y) = Quelque chose.
-    # Puisque toute la pâte sera utilisé, nous assumerons que la taille du biscuit est de k où k = size
-    # La longueur total de la rangée sera représenté par N = x_lenght
-    # Avec ces informations, il est possible d'affirmer que nous seront
-    # en présence d'une matrice de taille :
+    # On considère la pâte comme une matrice carrée de taille N × N, / The dough is represented as an N × N square matrix,
+    # divisée en blocs de taille k × k, où chaque bloc représente un biscuit. / divided into k × k blocks, where each block represents a cookie.
+    #
+    # Puisque toute la pâte est utilisée, N est divisible par k. / Since the entire dough is used, N is divisible by k.
+    # La matrice de biscuits possède donc (N/k) × (N/k) blocs. / The resulting cookie matrix therefore contains (N/k) × (N/k) blocks.
+    #
+    # Pour linéariser cette matrice, on associe chaque cellule (x, y) / To flatten this matrix into a one-dimensional array, each cell (x, y)
+    # à l'indice de son biscuit selon la formule : / is mapped to its corresponding cookie index using the following formula:
+    # B(x, y) = (y // k) * (N // k) + (x // k)
     matrice_size = x_lenght // size
+    number_of_cookies = (x_lenght//size) * (y_lenght//size)
 
-    # Du moment qu'il y a au moins 1 biscuit, on est en business
-    # Ça devient donc un problème binaire :
-    # 0 = Pas de biscuit
-    # 1 = A un biscuit
-    # Il est donc plus favorable d'utiliser un bitmask et de simplement compter
-    # combien de biscuits n'ont pas de chocolats
+    # Une approche binaire a été choisie / A binary approach has been choosed.
+    # 0: Ne possède pas de chocolat / doesnt have chocolate
+    # 1: Possède du chocolat / Has chocolate
+    # On change le bit avec la position du biscuit linéariser, / we change the bit at the position of the flatten matrix
+    # pour un du moment qu'il y a un chocolat / as soon as theres one chocolate.
     for y, bande in enumerate(dough):
         for x, ingredient in enumerate(bande):
             i = x//size
             j = y//size
             position = matrice_size*i + j
-            # Mettre à 1 
+           
+            # it has chocolate, YOUPPI
             if "C" == ingredient:
                 # On met comme quoi le biscuit possède un chocolat
+                # We add 1 to the bitmask at the cookie's position
                 cookies |= 1 << position
 
-    # Si les emplacements totaux = emplacements occupés + emplacements vides
-    # emplacements vides = emplacements totaux - emplacements occupés
+    # Vide = Total  - sans chocolat
+    # empty = total - without chocolate
     answer = number_of_cookies - cookies.bit_count()
     
     return answer

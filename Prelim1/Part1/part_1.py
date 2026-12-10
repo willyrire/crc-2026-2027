@@ -24,12 +24,15 @@ def solve(cookies: list[str], username: str, random_text: str) -> str:
     ### YOUR CODE GOES HERE ###
     ### VOTRE CODE VA ICI ###
     # Essayer de récupérer directement le cookie de l'utilisateur
+    # We try to recuperate directly the user's cookie
     for cookie in cookies:
         if cookie.startswith(username[:5]):
             answer = cookie
             break
     if (not answer) and username:
         # En gros, si ya pas de réponse -> Pas de cookie trouvé, on en crée un nouveau
+        # If theres no answer, it means theres no cookie so we create one
+        # technically, wouldnt be safe to accept a value from a user, but yeah...it hurts a little
         answer = username[:5] + random_text
 
     return answer

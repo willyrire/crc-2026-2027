@@ -23,29 +23,33 @@ def solve(belt: list[int]) -> str:
     ### YOUR CODE GOES HERE ###
     ### VOTRE CODE VA ICI ###
     # 1. La longueur de la belt
+    # How long is the belt
     lenght = len(belt)
     
     # L'ordre attendue et les éléments incorrects
+    # the expected order and incorrect elements (we define our variables)
     expected = []
     wrong = []
     
     # On construie la longueur attendue en ignorant un id = 0
+    # We build our expected output
     for i in range(lenght):
-        # Liste attendue, mais on compte à partir de 1.
         expected.append(i+1)
     
     # Pour chaque élément dans la belt, on compare la position avec l'index
+    # We compare and add all that are wrong
     for index, i in enumerate(belt):
         if i != expected[index]:
             wrong.append(i)
     
-    # On fait une copie de la liste incorrect
-    # et on la sort pour comparer si l'inverse 
-    # de la liste incorrecte égale la liste sorted
+    # On fait une copie de la liste incorrect / we make a copy of the incorrect list
+    # et on la sort pour comparer si l'inverse  / we sort it for then to compare it
+    # de la liste incorrecte égale la liste sorted / so that if the inversed incorrect one = the sorted one, its solvable
     wrong_sorted = wrong.copy()
     wrong_sorted.sort()
     
     # Comparaison si les deux listes sont égales
+    # checking if both lists are equals
     if wrong_sorted == wrong[::-1]:
         answer = "YES"
 
