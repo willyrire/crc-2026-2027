@@ -2,7 +2,7 @@ from __future__ import annotations  # imported for tests
 import difflib                      # imported for tests
 import time                         # imported for tests
 import traceback                    # imported for tests
-
+from math import pi
 
 def solve(R: int, H: int, C: int) -> int:
     """
@@ -26,8 +26,12 @@ def solve(R: int, H: int, C: int) -> int:
     answer = 0   # starter value / valeur de départ
     ### YOUR CODE GOES HERE ###
     ### VOTRE CODE VA ICI ###
+    
+    # Volume de la chandelle / Candel volume
+    volume = H * pi * R**2 
 
-
+    # Temps de brûlage / Bruning time
+    answer = round(volume/C)
     return answer
 
 
